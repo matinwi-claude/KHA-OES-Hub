@@ -1,0 +1,23 @@
+{
+  "name": "kha-oes-hub",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Kraus Hamdani Aerospace OES dashboard: Reno weather, live US wildfires and team tools.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.20",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0",
+    "wrangler": "^4.148.0"
+  }
+}

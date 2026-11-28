@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>KHA OES Dashboard</title>
+    <meta name="description" content="Kraus Hamdani Aerospace emergency services dashboard: Reno weather, live US wildfires and team tools." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="dash">
+      <!-- Top left: live US wildfires -->
+      <section class="panel fires" aria-labelledby="fires-title">
+        <header class="panel-head">
+          <div class="title-row">
+            <span class="live-dot" aria-hidden="true"></span>
+            <h2 id="fires-title">Active US wildfires</h2>
+          </div>
+          <div class="stats" id="fire-stats" aria-live="polite">Loading…</div>
+        </header>
+        <div class="map-wrap">
+          <div id="fire-map" class="map" role="region" aria-label="Map of active US wildfires"></div>
+          <aside class="map-card fire-top" id="fire-top" aria-label="Largest active fires"></aside>
+          <div class="map-legend" id="fire-legend"></div>
+        </div>
+        <footer class="panel-foot">
+          <span>Source: <a href="https://data-nifc.opendata.arcgis.com/" target="_blank" rel="noopener">NIFC WFIGS current incidents</a></span>
+          <span id="fire-updated"></span>
+        </footer>
+      </section>
+
+      <!-- Bottom left: team tools -->
+      <section class="panel tools" aria-labelledby="tools-title">
+        <header class="panel-head compact">
+          <h2 id="tools-title">KHA tools</h2>
+        </header>
+        <nav class="tool-grid" id="tool-grid" aria-label="KHA tools"></nav>
+      </section>
+
+      <!-- Right: weather -->
+      <section class="panel weather" aria-labelledby="wx-title">
+        <header class="panel-head">
+          <div class="title-row">
+            <h2 id="wx-title">Reno weather</h2>
+            <span class="muted" id="wx-clock"></span>
+          </div>
+          <div class="stats" id="wx-alert-banner" aria-live="polite"></div>
+        </header>
+        <div class="map-wrap wx-map-wrap">
+          <div id="wx-map" class="map" role="region" aria-label="Reno weather map with wind, radar and fronts"></div>
+          <aside class="map-card wx-now" id="wx-now" aria-label="Current conditions at Reno-Tahoe International"></aside>
+          <div class="map-legend" id="wx-legend"></div>
+        </div>
+        <div class="forecast" id="wx-forecast" aria-label="Forecast"></div>
+        <div class="sources">
+          <h3>Tracked information</h3>
+          <ul class="source-list" id="source-list"></ul>
+        </div>
+        <footer class="brand">
+          <img src="/brand/kha-logo-white.png" alt="Kraus Hamdani Aerospace" width="601" height="161" />
+        </footer>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
