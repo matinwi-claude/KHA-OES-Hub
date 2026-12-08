@@ -1,12 +1,17 @@
 import L from 'leaflet';
 
-const ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
+// Esri Dark Gray Canvas: free to use without an API key, dark styling to match the dashboard.
+const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
+const ATTR =
+  'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, and the GIS user community';
+
+// Dark Gray Canvas tiles exist reliably to level 16; Leaflet upscales beyond that.
+const TILE_OPTS = { maxNativeZoom: 16, maxZoom: 19 };
 
 /** Dark base map without labels, so weather and fire overlays read clearly. */
 export const basemap = () =>
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd',
-    maxZoom: 19,
+  L.tileLayer(`${ESRI}/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
+    ...TILE_OPTS,
     attribution: ATTR,
   });
 
@@ -17,9 +22,8 @@ export function labels(map: L.Map) {
     pane.style.zIndex = '460';
     pane.style.pointerEvents = 'none';
   }
-  return L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd',
-    maxZoom: 19,
+  return L.tileLayer(`${ESRI}/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
+    ...TILE_OPTS,
     pane: 'labels',
   });
 }
