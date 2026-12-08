@@ -9,3 +9,6 @@ command = "npm run build"
 [assets]
 directory = "./dist"
 not_found_handling = "single-page-application"
+
+# Needed by `wrangler preview`, which Workers Builds runs for pull request previews.
+[previews]
