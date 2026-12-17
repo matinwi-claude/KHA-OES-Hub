@@ -16,7 +16,7 @@ interface Source {
 const SOURCES: Source[] = [
   {
     id: 'warnings',
-    info: 'Severe weather warnings',
+    info: 'Severe Weather Warnings',
     source: 'National Weather Service API',
     url: 'https://www.weather.gov/rev/',
     priority: 'Critical',
@@ -24,7 +24,7 @@ const SOURCES: Source[] = [
   },
   {
     id: 'wind',
-    info: 'Wind speed, direction and gusts',
+    info: 'Wind Speed, Direction and Gusts',
     source: 'NOAA',
     url: `https://forecast.weather.gov/MapClick.php?lat=${RENO.lat}&lon=${RENO.lon}&FcstType=graphical`,
     priority: 'Critical',
@@ -32,7 +32,7 @@ const SOURCES: Source[] = [
   },
   {
     id: 'radar',
-    info: 'Weather radar and precipitation',
+    info: 'Weather Radar and Precipitation',
     source: 'NOAA nowCOAST',
     url: 'https://nowcoast.noaa.gov/',
     priority: 'High',
@@ -40,7 +40,7 @@ const SOURCES: Source[] = [
   },
   {
     id: 'metar',
-    info: 'Aviation weather and METARs',
+    info: 'Aviation Weather and METARs',
     source: 'Aviation Weather Center',
     url: `https://aviationweather.gov/data/metar/?id=${RENO.station}&hours=0&decoded=yes`,
     priority: 'Critical',
@@ -48,7 +48,7 @@ const SOURCES: Source[] = [
   },
   {
     id: 'lightning',
-    info: 'Lightning strikes',
+    info: 'Lightning Strikes',
     source: 'NOAA NESDIS',
     url: 'https://www.star.nesdis.noaa.gov/GOES/sector.php?sat=G18&sector=psw',
     priority: 'High',
@@ -56,7 +56,7 @@ const SOURCES: Source[] = [
   },
   {
     id: 'hurricane',
-    info: 'Hurricane tracks and forecasts',
+    info: 'Hurricane Tracks and Forecasts',
     source: 'National Hurricane Center',
     url: 'https://www.nhc.noaa.gov/',
     priority: 'High',
@@ -64,7 +64,7 @@ const SOURCES: Source[] = [
   },
   {
     id: 'aqi',
-    info: 'Air quality and smoke',
+    info: 'Air Quality and Smoke',
     source: 'AirNow',
     url: 'https://www.airnow.gov/?city=Reno&state=NV&country=USA',
     priority: 'High',
@@ -82,11 +82,9 @@ export function initSources() {
       (s) => `<li>
         <a class="source" href="${s.url}" target="_blank" rel="noopener">
           <svg class="src-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${s.icon}"/></svg>
-          <span class="src-main">
-            <span class="src-info">${esc(s.info)}</span>
-            <span class="src-status" id="status-${s.id}">${esc(s.source)}</span>
-          </span>
+          <span class="src-info">${esc(s.info)}</span>
           <span class="prio prio-${s.priority.toLowerCase()}">${s.priority}</span>
+          <span class="src-status" id="status-${s.id}">${esc(s.source)}</span>
           <span class="src-link">${esc(s.source)} <span aria-hidden="true">↗</span></span>
         </a>
       </li>`,
