@@ -100,7 +100,7 @@ export function initSources() {
     el.dataset.tone = tone;
   };
 
-  set('radar', 'Radar overlay on the map above');
+  set('radar', 'Radar overlay on the Reno weather map');
   set('lightning', 'GOES-West lightning mapper imagery');
 
   onWeather(({ alerts, obs }) => {

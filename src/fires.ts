@@ -159,7 +159,7 @@ export function initFires() {
       <span class="stat"><b>${fmtInt(totalAcres)}</b> acres</span>
       <span class="stat"><b>${fmtInt(hot)}</b> active or extreme</span>`;
 
-    const largest = [...fires].sort((a, b) => (b.acres ?? 0) - (a.acres ?? 0)).slice(0, 6);
+    const largest = [...fires].sort((a, b) => (b.acres ?? 0) - (a.acres ?? 0)).slice(0, 8);
     top.innerHTML =
       '<div class="card-title">Largest active fires</div>' +
       (largest.length
