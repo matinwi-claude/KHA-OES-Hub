@@ -2,9 +2,13 @@
 
 Emergency services dashboard for Kraus Hamdani Aerospace.
 
-- **Active US wildfires** (top left): live NIFC WFIGS current incident feed. Circle size is acres burned, colour is reported fire behavior (Minimal → Extreme). Refreshes every 5 minutes.
-- **KHA tools** (bottom left): links to Endurance, Range Estimator and K1000 Interactive.
-- **Reno weather** (right): one map with animated 10 m wind flow, NEXRAD radar, NOAA WPC fronts and NWS alert polygons; current KRNO conditions; NWS forecast; and the tracked-information list, each row linking to its source with its priority.
+The page scrolls, top to bottom:
+
+- **Header**: Kraus Hamdani logo and the current Reno time.
+- **Active US wildfires**: live NIFC WFIGS current incident feed. Circle size is acres burned, colour is reported fire behavior (Minimal → Extreme). The side column lists the largest fires (click one to fly to it) and the legend. Refreshes every 5 minutes.
+- **Reno weather**: one map with animated 10 m wind flow, NEXRAD radar, NOAA WPC fronts and NWS alert polygons; below it, current KRNO conditions next to the NWS forecast.
+- **Tracked information**: each row links to its source with its priority.
+- **KHA tools**: links to Endurance, Range Estimator, K1000 Interactive and Khaero Internal Records.
 
 All data comes from free public services that need no API keys:
 
