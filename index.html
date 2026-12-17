@@ -13,7 +13,7 @@
       <img class="topbar-logo" src="/brand/kha-logo-white.png" alt="Kraus Hamdani Aerospace" width="601" height="161" />
       <div class="topbar-title">
         <h1>OES Dashboard</h1>
-        <span class="muted">Emergency services · Reno, Nevada</span>
+        <span class="muted">Office of Emergency Services - K1000ULE</span>
       </div>
       <div class="topbar-clock" id="wx-clock" aria-label="Local time in Reno"></div>
     </header>
@@ -32,6 +32,7 @@
           <div class="map-wrap">
             <div id="fire-map" class="map" role="region" aria-label="Map of active US wildfires"></div>
           </div>
+          <div class="splitter" id="split-fires-side" role="separator" aria-orientation="vertical" aria-label="Resize the largest fires column" tabindex="0"></div>
           <aside class="side fires-side">
             <div class="fire-top" id="fire-top" aria-label="Largest active fires"></div>
             <div class="side-legend" id="fire-legend"></div>
@@ -42,6 +43,8 @@
           <span id="fire-updated"></span>
         </footer>
       </section>
+
+      <div class="splitter dash-split" id="split-panels" role="separator" aria-orientation="vertical" aria-label="Resize the wildfire and weather panels" tabindex="0"></div>
 
       <!-- Reno weather -->
       <section class="panel weather" aria-labelledby="wx-title">

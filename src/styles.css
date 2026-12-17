@@ -74,14 +74,20 @@ code { font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; 
   max-width: var(--max-w);
   margin: 0 auto;
   display: grid;
-  gap: var(--gap);
+  row-gap: var(--gap);
+  column-gap: 0;
   padding: var(--gap) var(--pad) 48px;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  /* --fires-share (percent) is set by the draggable divider between the two panels */
+  grid-template-columns:
+    minmax(0, calc((100% - var(--gap)) * var(--fires-share, 60) / 100))
+    var(--gap)
+    minmax(0, 1fr);
   grid-template-areas:
-    "fires   weather"
-    "sources sources"
-    "tools   tools";
+    "fires   split   weather"
+    "sources sources sources"
+    "tools   tools   tools";
 }
+.dash-split { grid-area: split; }
 .fires { grid-area: fires; }
 .weather { grid-area: weather; }
 .sources { grid-area: sources; }
@@ -176,7 +182,34 @@ code { font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; 
 .wind-canvas { position: absolute; inset: 0; z-index: 450; pointer-events: none; }
 
 /* ---------- Side column and legends ---------- */
-.fires-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
+.fires-body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--side-w, 300px); position: relative; }
+.fires-body > .splitter { position: absolute; top: 0; bottom: 0; right: var(--side-w, 300px); transform: translateX(50%); }
+
+/* ---------- Draggable dividers ---------- */
+.splitter {
+  position: relative;
+  z-index: 900;
+  width: 12px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.splitter::before {
+  /* the grab bar: hidden until hover, so the layout stays clean */
+  content: "";
+  position: absolute; top: 50%; left: 50%;
+  width: 4px; height: 44px; border-radius: 4px;
+  transform: translate(-50%, -50%);
+  background: var(--kha-hairline);
+  opacity: 0.35; /* faint so it can be found, full on hover */
+  transition: opacity 0.15s, background 0.15s, height 0.15s;
+}
+.dash-split { width: auto; }
+.splitter:hover::before, .splitter:focus-visible::before { opacity: 1; }
+.splitter.active::before { opacity: 1; background: var(--kha-electric-blue); height: 72px; }
+.splitter:focus-visible::before { background: var(--kha-electric-blue); }
+body.resizing { cursor: col-resize; user-select: none; }
+body.resizing .map { pointer-events: none; }
 .fires-body .map-wrap { min-height: 0; }
 .side {
   border-left: 1px solid var(--line);
@@ -346,6 +379,7 @@ code { font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; 
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "fires" "weather" "sources" "tools";
   }
+  .dash-split { display: none; }
 }
 @media (max-width: 1100px) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
@@ -356,6 +390,7 @@ code { font: 12px/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; 
   .topbar-clock { margin-left: 0; width: 100%; }
   .panel-head { padding: 14px 16px; }
   .fires-body { grid-template-columns: 1fr; }
+  .fires-body > .splitter { display: none; }
   .fires-body .map-wrap { height: 55vh; min-height: 320px; }
   .side { border-left: 0; border-top: 1px solid var(--line); padding: 16px; }
   .wx-map-wrap { height: 50vh; min-height: 300px; flex: none; }
