@@ -46,7 +46,7 @@ function normalize(f: any): Fire | null {
   const num = (v: any) => (v == null || v === '' || Number.isNaN(Number(v)) ? null : Number(v));
   return {
     id: String(p.irwinid ?? p.uniquefireidentifier ?? p.objectid ?? `${lat},${lon}`),
-    name: String(p.incidentname ?? 'Unnamed fire').trim(),
+    name: titleCase(String(p.incidentname ?? 'Unnamed fire').trim()),
     state: String(p.poostate ?? '').replace(/^US-/, ''),
     acres: num(p.incidentsize ?? p.dailyacres ?? p.calculatedacres),
     contained: num(p.percentcontained),
@@ -81,6 +81,12 @@ async function fetchFires(): Promise<Fire[]> {
     if (!more || feats.length === 0) break;
   }
   return out;
+}
+
+/** Feed names often arrive in all caps ("PORCUPINE RIDGE"): show them as "Porcupine Ridge". */
+function titleCase(name: string) {
+  if (name !== name.toUpperCase()) return name; // already mixed case, leave it alone
+  return name.toLowerCase().replace(/(^|[\s\-/(])([a-z])/g, (_, pre, c) => pre + c.toUpperCase());
 }
 
 const radiusFor = (acres: number | null) => Math.max(3.5, Math.min(28, 3 + Math.sqrt(acres ?? 0) / 11));

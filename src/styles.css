@@ -246,12 +246,13 @@ body.resizing .map { pointer-events: none; }
 .fire-top ol { list-style: none; margin: 0 -8px; padding: 0; display: grid; gap: 2px; }
 .fire-top button {
   all: unset; box-sizing: border-box; cursor: pointer;
-  display: flex; align-items: center; gap: 10px; width: 100%;
+  display: flex; align-items: flex-start; gap: 10px; width: 100%;
   padding: 8px; border-radius: 8px;
 }
 .fire-top button:hover, .fire-top button:focus-visible { background: rgba(255, 255, 255, 0.06); }
-.fire-top .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fire-top .ac { font-variant-numeric: tabular-nums; color: var(--text); }
+.fire-top .nm { flex: 1; min-width: 0; }
+.fire-top button .dot { margin-top: 4px; }
+.fire-top .ac { font-variant-numeric: tabular-nums; color: var(--text); white-space: nowrap; }
 .fire-pop .pop-title { font-weight: 700; margin-bottom: 6px; }
 .fire-pop table { border-collapse: collapse; }
 .fire-pop th { text-align: left; color: var(--muted); font-weight: 500; padding: 2px 12px 2px 0; }
@@ -293,9 +294,9 @@ body.resizing .map { pointer-events: none; }
 .fc { padding: 14px 18px; min-width: 0; }
 .fc:nth-child(even) { border-left: 1px solid var(--line); }
 .fc:nth-child(n + 3) { border-top: 1px solid var(--line); }
-.fc-name { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fc-name { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
 .fc-temp { font-size: 22px; font-weight: 700; color: var(--kha-electric-blue); font-variant-numeric: tabular-nums; margin: 2px 0; }
-.fc-short { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fc-short { font-size: 13px; }
 .fc-wind { font-size: 12px; color: var(--muted); }
 
 /* ---------- Tracked information ---------- */
@@ -314,10 +315,13 @@ body.resizing .map { pointer-events: none; }
   height: 100%;
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr) auto;
-  grid-template-areas: "icon main prio" "icon main link";
-  align-items: center;
-  gap: 2px 14px;
-  padding: 14px 16px;
+  grid-template-areas:
+    "icon info   prio"
+    "icon status status"
+    "icon link   link";
+  align-items: start;
+  gap: 4px 14px;
+  padding: 16px;
   border-radius: 10px;
   background: var(--panel-2);
   border: 1px solid transparent;
@@ -326,16 +330,16 @@ body.resizing .map { pointer-events: none; }
 }
 .source:hover, .source:focus-visible { border-color: var(--kha-hairline); background: #172234; outline: none; }
 .src-icon {
-  grid-area: icon; width: 24px; height: 24px;
+  grid-area: icon; align-self: center; width: 24px; height: 24px;
   fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
 }
-.src-main { grid-area: main; display: grid; gap: 2px; min-width: 0; }
-.src-info { font-weight: 600; }
-.src-status { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.src-info { grid-area: info; font-weight: 600; align-self: center; }
+.src-status { grid-area: status; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.src-status code { overflow-wrap: anywhere; }
 .src-status[data-tone="ok"] { color: var(--ok); }
 .src-status[data-tone="warn"] { color: var(--warn); }
 .src-status[data-tone="bad"] { color: var(--crit); font-weight: 600; }
-.src-link { grid-area: link; justify-self: end; font-size: 11px; color: var(--accent); white-space: nowrap; }
+.src-link { grid-area: link; justify-self: start; margin-top: 4px; font-size: 11px; color: var(--accent); white-space: nowrap; }
 .prio {
   grid-area: prio; justify-self: end;
   font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
@@ -397,8 +401,5 @@ body.resizing .map { pointer-events: none; }
   .wx-strip { grid-template-columns: 1fr; }
   .wx-now { border-right: 0; border-bottom: 1px solid var(--line); padding: 16px; }
   .source-list, .tool-grid { grid-template-columns: 1fr; padding: 16px; }
-  .source { grid-template-areas: "icon main prio"; }
-  .src-link { display: none; }
-  .src-status { white-space: normal; }
   .wx-legend, .panel-foot { padding-left: 16px; padding-right: 16px; }
 }
