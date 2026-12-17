@@ -25,7 +25,7 @@ const TOOLS: Tool[] = [
   {
     name: 'K1000 Interactive',
     desc: 'K1000 digital twin',
-    url: 'https://k1000real.matin-winiarski.workers.dev/',
+    url: 'https://k1000-2d-viewer.matin-winiarski.workers.dev/',
     // fixed-wing aircraft, top view
     icon: '<path d="M12 2.5c.8 0 1.2.8 1.2 2v5l8.3 3v2l-8.3-1.6v4.6l2.6 1.8v1.6L12 20l-3.8 1v-1.6l2.6-1.8v-4.6L2.5 14.5v-2l8.3-3v-5c0-1.2.4-2 1.2-2Z"/>',
   },
